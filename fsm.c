@@ -9,7 +9,7 @@ void show_goods(void); // done
 int get_order(void);
 int get_money(int order);
 int check_cond(void);
-int give_order(void);
+void give_order(void);
 
 typedef struct {
     char* name;
@@ -31,6 +31,8 @@ int main(void)
     printf("setted up\n");
     show_goods();
     printf("Goods OK!\n");
+    get_order();
+    printf("Order succesful!\n");
     return 0;
 }
 
@@ -56,20 +58,36 @@ void show_goods(void)
 int get_order(void)
 {
     int order;
+    int res;
     do
     {
-        printf("Ваша замовлення: ");
-        scanf("%d", &order);
-        //fgets(order, sizeof order, stdin);
-        printf("n");
-    } while (order <= 1 && order >= 9);
-    
+        order = 0;
+        printf("Оберіть товар: ");
+        res = scanf("%d", &order);
+        if (res != 1)
+        {
+            while (getchar() != '\n') { }
+            order = 0;
+        }
+        printf("\n");
+    } while (order < 1 || order > 9);
+
     return order;
 }
 
 int get_money(int order)
 {
     return 0;
+}
+
+int check_cond()
+{
+    return 0;
+}
+
+void give_order()
+{
+    // code
 }
 
 /*
