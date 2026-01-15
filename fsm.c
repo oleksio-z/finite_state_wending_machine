@@ -31,8 +31,8 @@ int main(void)
     printf("setted up\n");
     show_goods();
     printf("Goods OK!\n");
-    get_order();
-    printf("Order succesful!\n");
+    int ord = get_order();
+    printf("Order succesful! %i\n", ord);
     return 0;
 }
 
