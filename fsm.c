@@ -4,11 +4,11 @@
 #include <string.h>
 
 #define GOODS_NUM 9
-//void set_up(void); // done
+#define COND(deposit,order) deposit >= goods[order].cost
 void show_goods(void); // done
 int get_order(void); // done
 int get_money(int order); // done
-bool check_cond(int deposit, int order); // done
+//bool check_cond(int deposit, int order); // done
 void give_order(int order); // done
 
 typedef struct {
@@ -20,7 +20,7 @@ typedef struct {
 
 good goods[GOODS_NUM] = {
                 {"Вода", 3, 1, 1}, //Ex.: "Pepper spray", cost : 7, stock : 0, button : 8,
-                {"Сoke", 4, 0, 2},
+                {"Coke", 4, 0, 2},
                 {"Shweppes", 4, 1, 3},
                 {"Чіпси", 5, 1, 4},
                 {"сухарики", 4, 0, 5},
@@ -32,31 +32,19 @@ good goods[GOODS_NUM] = {
 
 int main(void)
 {
-   //set_up();
     while (true)
     {
         show_goods();
         int ord = get_order();
         int mon = get_money(ord);
-        if (check_cond(mon, ord))
+        if (COND(mon, ord))
         {
             give_order(ord);
         }
     }
     return 0;
 }
-/*
-void set_up(void)
-{
-    for (int i = 0; i < GOODS_NUM; i++)
-    {
-        goods[i].name = names[i];
-        goods[i].cost = costs[i];
-        goods[i].stock = stocks[i];
-        goods[i].butt = i + 1;
-    }
-}
-*/
+
 void show_goods(void)
 {
     for(int i = 0; i < GOODS_NUM; i++)
@@ -109,12 +97,12 @@ int get_money(int order)
 
     return deposit;
 }
-
+/*
 bool check_cond(int deposit, int order)
 {
     return (deposit >= goods[order].cost);
 }
-
+*/
 void give_order(int order)
 {
     // code
