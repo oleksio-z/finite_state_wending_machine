@@ -1,15 +1,15 @@
-//#include <cs50.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <string.h>
 
 #define GOODS_NUM 9
 void set_up(void); // done
 void show_goods(void); // done
-int get_order(void);
-int get_money(int order);
-int check_cond(void);
-void give_order(void);
+int get_order(void); // done
+int get_money(int order); // done
+bool check_cond(int deposit, int order); // done
+void give_order(int order); // done
 
 typedef struct {
     char* name;
@@ -20,19 +20,23 @@ typedef struct {
 
 good goods[GOODS_NUM];
 
-char* names[GOODS_NUM] = {"Water", "Coke", "Shweppes", "Chips", "Sukhariki", "Mivinka", "knife", "Pepper spray", "Coffe"};
+char* names[GOODS_NUM] = {"Вода", "Coke", "Shweppes", "Чіпси", "Сухарики", "Мівіна", "Ніж", "Перцевий балончик", "Кава"};
 int costs[GOODS_NUM] = {3, 4, 4, 5, 4, 6, 8, 7, 2};
 int stocks[GOODS_NUM] = {1,0,1,1,0,0,1,0,1};
 
 int main(void)
 {
-    printf("launches\n");
     set_up();
-    printf("setted up\n");
-    show_goods();
-    printf("Goods OK!\n");
-    int ord = get_order();
-    printf("Order succesful! %i\n", ord);
+    while (true)
+    {
+        show_goods();
+        int ord = get_order();
+        int mon = get_money(ord);
+        if (check_cond(mon, ord))
+        {
+            give_order(ord);
+        }
+    }
     return 0;
 }
 
@@ -72,22 +76,43 @@ int get_order(void)
         printf("\n");
     } while (order < 1 || order > 9);
 
-    return order;
+    return order-1;
 }
 
 int get_money(int order)
 {
-    return 0;
+    int res = 0;
+    int deposit = 0;
+    int money = 0;
+    int pending = goods[order].cost;
+
+    printf("Автомат решти не повертає!\n");
+    printf("Ви обрали %s. Внесіть %i\n", goods[order].name, goods[order].cost);
+
+    while(deposit < goods[order].cost)
+    {
+        printf("Внесіть гривні: ");
+        scanf("%d", &money);
+        if (res != 1)
+        {
+            while (getchar() != '\n') { }
+        }
+        deposit = deposit + money;
+        money = 0;
+    }
+
+    return deposit;
 }
 
-int check_cond()
+bool check_cond(int deposit, int order)
 {
-    return 0;
+    return (deposit >= goods[order].cost);
 }
 
-void give_order()
+void give_order(int order)
 {
     // code
+    printf("Отримайте ваше замовлення: %s\n\n", goods[order].name);
 }
 
 /*
