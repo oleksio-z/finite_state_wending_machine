@@ -8,7 +8,6 @@
 void show_goods(void); // done
 int get_order(void); // done
 int get_money(int order); // done
-//bool check_cond(int deposit, int order); // done
 void give_order(int order); // done
 
 typedef struct {
@@ -97,12 +96,7 @@ int get_money(int order)
 
     return deposit;
 }
-/*
-bool check_cond(int deposit, int order)
-{
-    return (deposit >= goods[order].cost);
-}
-*/
+
 void give_order(int order)
 {
     // code
