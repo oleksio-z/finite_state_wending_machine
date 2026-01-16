@@ -6,8 +6,8 @@
 #define GOODS_NUM 9
 void set_up(void); // done
 void show_goods(void); // done
-int get_order(void);
-int get_money(int order);
+int get_order(void); // done
+int get_money(int order); // done
 int check_cond(void);
 void give_order(void);
 
@@ -33,6 +33,8 @@ int main(void)
     printf("Goods OK!\n");
     int ord = get_order();
     printf("Order succesful! %i\n", ord);
+    int mon = get_money(ord);
+    printf("money getted! %i\n", mon);
     return 0;
 }
 
@@ -77,7 +79,27 @@ int get_order(void)
 
 int get_money(int order)
 {
-    return 0;
+    int res = 0;
+    int deposit = 0;
+    int money = 0;
+    int pending = goods[order].cost;
+
+    printf("Автомат решти не повертає!\n");
+    printf("Ви обрали %s. Внесіть %i\n", goods[order].name, goods[order].cost);
+
+    while(deposit < goods[order].cost)
+    {
+        printf("Внесіть гривні: ");
+        scanf("%d", &money);
+        if (res != 1)
+        {
+            while (getchar() != '\n') { }
+        }
+        deposit = deposit + money;
+        money = 0;
+    }
+
+    return deposit >= pending;
 }
 
 int check_cond()
