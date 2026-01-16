@@ -1,6 +1,7 @@
 //#include <cs50.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <string.h>
 
 #define GOODS_NUM 9
@@ -8,8 +9,8 @@ void set_up(void); // done
 void show_goods(void); // done
 int get_order(void); // done
 int get_money(int order); // done
-int check_cond(void);
-void give_order(void);
+bool check_cond(int deposit, int order); // done
+void give_order(int order); // done
 
 typedef struct {
     char* name;
@@ -20,21 +21,23 @@ typedef struct {
 
 good goods[GOODS_NUM];
 
-char* names[GOODS_NUM] = {"Water", "Coke", "Shweppes", "Chips", "Sukhariki", "Mivinka", "knife", "Pepper spray", "Coffe"};
+char* names[GOODS_NUM] = {"Вода", "Coke", "Shweppes", "Чіпси", "Сухарики", "Мівіна", "Ніж", "Перцевий балончик", "Кава"};
 int costs[GOODS_NUM] = {3, 4, 4, 5, 4, 6, 8, 7, 2};
 int stocks[GOODS_NUM] = {1,0,1,1,0,0,1,0,1};
 
 int main(void)
 {
-    printf("launches\n");
     set_up();
-    printf("setted up\n");
-    show_goods();
-    printf("Goods OK!\n");
-    int ord = get_order();
-    printf("Order succesful! %i\n", ord);
-    int mon = get_money(ord);
-    printf("money getted! %i\n", mon);
+    while (true)
+    {
+        show_goods();
+        int ord = get_order();
+        int mon = get_money(ord);
+        if (check_cond(mon, ord))
+        {
+            give_order(ord);
+        }
+    }
     return 0;
 }
 
@@ -99,17 +102,18 @@ int get_money(int order)
         money = 0;
     }
 
-    return deposit >= pending;
+    return deposit;
 }
 
-int check_cond()
+bool check_cond(int deposit, int order)
 {
-    return 0;
+    return (goods[order].cost >= deposit);
 }
 
-void give_order()
+void give_order(int order)
 {
     // code
+    printf("Отримайте ваше замовлення: %s\n\n", goods[order].name);
 }
 
 /*
