@@ -1,11 +1,10 @@
-//#include <cs50.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
 
 #define GOODS_NUM 9
-void set_up(void); // done
+//void set_up(void); // done
 void show_goods(void); // done
 int get_order(void); // done
 int get_money(int order); // done
@@ -19,15 +18,21 @@ typedef struct {
     int butt;
 } good;
 
-good goods[GOODS_NUM];
-
-char* names[GOODS_NUM] = {"Вода", "Coke", "Shweppes", "Чіпси", "Сухарики", "Мівіна", "Ніж", "Перцевий балончик", "Кава"};
-int costs[GOODS_NUM] = {3, 4, 4, 5, 4, 6, 8, 7, 2};
-int stocks[GOODS_NUM] = {1,0,1,1,0,0,1,0,1};
+good goods[GOODS_NUM] = {
+                {"Вода", 3, 1, 1}, //Ex.: "Pepper spray", cost : 7, stock : 0, button : 8,
+                {"Сoke", 4, 0, 2},
+                {"Shweppes", 4, 1, 3},
+                {"Чіпси", 5, 1, 4},
+                {"сухарики", 4, 0, 5},
+                {"Мівіна", cost : 6, 0, 6},
+                {"Ніж", 8,  1, 7},
+                {"Перцевий балончик", 7, 0, 8},
+                {"Кава", 2, 1, 9},
+};
 
 int main(void)
 {
-    set_up();
+   //set_up();
     while (true)
     {
         show_goods();
@@ -40,7 +45,7 @@ int main(void)
     }
     return 0;
 }
-
+/*
 void set_up(void)
 {
     for (int i = 0; i < GOODS_NUM; i++)
@@ -51,7 +56,7 @@ void set_up(void)
         goods[i].butt = i + 1;
     }
 }
-
+*/
 void show_goods(void)
 {
     for(int i = 0; i < GOODS_NUM; i++)
@@ -77,7 +82,7 @@ int get_order(void)
         printf("\n");
     } while (order < 1 || order > 9);
 
-    return order;
+    return order-1;
 }
 
 int get_money(int order)
@@ -107,7 +112,7 @@ int get_money(int order)
 
 bool check_cond(int deposit, int order)
 {
-    return (goods[order].cost >= deposit);
+    return (deposit >= goods[order].cost);
 }
 
 void give_order(int order)
@@ -117,15 +122,8 @@ void give_order(int order)
 }
 
 /*
-table_of_goods = [
-                [name : "water", cost : 3, stock : 1, button : 1],
-                [name : "cock", cost : 4, stock : 0, button : 2],
-                [name : "Shweppes", cost : 4, stock : 1, button : 3],
-                [name : "Chips", cost : 5, stock : 1, button : 4],
-                [name : "Sukhariki", cost : 4, stock : 0, button : 5],
-                [name : "Mivinka", cost : 6, stock : 0], button : 6,
-                [name : "knife", cost : 8, stock : 1, button : 7],
-                [name : "Pepper spray", cost : 7, stock : 0, button : 8],
-                [name : "Coffe", cost : 2, stock : 1, button : 9],
-                ];
+table_of_goods 
+char* names[GOODS_NUM] = {"Вода", "Coke", "Shweppes", "Чіпси", "Сухарики", "Мівіна", "Ніж", "Перцевий балончик", "Кава"};
+int costs[GOODS_NUM] = {3, 4, 4, 5, 4, 6, 8, 7, 2};
+int stocks[GOODS_NUM] = {1,0,1,1,0,0,1,0,1};
 */
